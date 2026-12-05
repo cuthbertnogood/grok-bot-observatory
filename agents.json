@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-05",
   "host": {
     "name": "GROK BOT HOST",
     "place": "local gateway",
@@ -11,10 +11,10 @@
     {
       "id": "grok",
       "name": "GROK",
-      "role": "мозг / ответы",
+      "role": "brain / replies",
       "model": "grok-4",
       "status": "thinking",
-      "task": "разбирает входящий запрос",
+      "task": "parsing inbound request",
       "room": "warroom",
       "color": "#7dd3fc"
     },
@@ -24,57 +24,57 @@
       "role": "gateway",
       "model": "openclaw",
       "status": "working",
-      "task": "маршрутизация сессий",
+      "task": "routing sessions",
       "room": "ops",
       "color": "#34d399"
     },
     {
       "id": "browser",
       "name": "BROWSER",
-      "role": "поиск / страницы",
+      "role": "search / pages",
       "model": "tool",
       "status": "working",
-      "task": "открыл вкладку и читает",
+      "task": "opened tab and reading",
       "room": "desk-a",
       "color": "#a78bfa"
     },
     {
       "id": "cron",
       "name": "CRON",
-      "role": "расписание",
+      "role": "schedule",
       "model": "scheduler",
       "status": "idle",
-      "task": "ждёт следующий тик",
+      "task": "waiting for next tick",
       "room": "lounge",
       "color": "#fbbf24"
     },
     {
       "id": "memory",
       "name": "MEMORY",
-      "role": "память хоста",
+      "role": "host memory",
       "model": "files",
       "status": "working",
-      "task": "пишет дневной лог",
+      "task": "writing daily log",
       "room": "studio",
       "color": "#fb7185"
     },
     {
       "id": "channel",
       "name": "CHANNEL",
-      "role": "мессенджер",
+      "role": "messenger",
       "model": "telegram",
       "status": "working",
-      "task": "держит WS к каналу",
+      "task": "holding WS to channel",
       "room": "desk-b",
       "color": "#22d3ee"
     },
     {
       "id": "guard",
       "name": "GUARD",
-      "role": "песочница",
+      "role": "sandbox",
       "model": "sandbox",
       "status": "idle",
-      "task": "смотрит exec allowlist",
+      "task": "watching exec allowlist",
       "room": "racks",
       "color": "#94a3b8"
     }

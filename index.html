@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>GROK BOT HOST — обсерватория агентов</title>
-  <meta name="description" content="Публичная визуализация работы агентов на хосте Grok Bot / OpenClaw." />
+  <title>GROK BOT HOST — Agent Observatory</title>
+  <meta name="description" content="Public floor map of agents on a Grok Bot / OpenClaw host." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -76,27 +76,27 @@
     <header>
       <div>
         <div class="kicker">OpenClaw × Grok · public floor</div>
-        <h1>Обсерватория агентов</h1>
-        <div class="sub">Витрина хоста. Не Control UI — только картина, как живёт флот на этой машине.</div>
+        <h1>Agent Observatory</h1>
+        <div class="sub">Host display floor — not Control UI. A live picture of how the agent fleet runs on this machine.</div>
       </div>
-      <div class="live"><span class="dot"></span><div><div id="clock">--:--:--</div><div id="modeLabel">демо-поток · agents.json</div></div></div>
+      <div class="live"><span class="dot"></span><div><div id="clock">--:--:--</div><div id="modeLabel">demo stream · agents.json</div></div></div>
     </header>
     <div class="grid">
       <section class="panel">
         <div class="map" id="floor"></div>
-        <div class="legend"><span><b>WAR ROOM</b> мозг</span><span><b>OPS</b> столы</span><span><b>RACKS</b> gateway</span><span><b>STUDIO</b> память</span><span><b>LOUNGE</b> cron</span></div>
+        <div class="legend"><span><b>WAR ROOM</b> brain</span><span><b>OPS</b> desks</span><span><b>RACKS</b> gateway</span><span><b>STUDIO</b> memory</span><span><b>LOUNGE</b> cron</span></div>
       </section>
       <aside class="side">
-        <section class="panel pad"><h2>Состав смены</h2><div class="roster" id="roster"></div></section>
-        <section class="panel pad"><h2>Поток работы</h2><div class="flow" id="flow"></div><div class="feed" id="feed"></div></section>
+        <section class="panel pad"><h2>On shift</h2><div class="roster" id="roster"></div></section>
+        <section class="panel pad"><h2>Work flow</h2><div class="flow" id="flow"></div><div class="feed" id="feed"></div></section>
       </aside>
     </div>
     <div class="metrics" id="metrics"></div>
-    <footer>Страница читает <code>agents.json</code>. Живой health: <code>window.OBSERVATORY = { healthUrl: "http://127.0.0.1:18789/health" }</code>. Gateway наружу не открывать.</footer>
+    <footer>Reads <code>agents.json</code>. Live health: <code>window.OBSERVATORY = { healthUrl: "http://127.0.0.1:18789/health" }</code>. Do not expose the gateway publicly.</footer>
   </div>
   <script>
     const ROOMS = { warroom:{x:18,y:42}, kitchen:{x:42,y:16}, "desk-a":{x:48,y:34}, "desk-b":{x:48,y:48}, "desk-c":{x:48,y:62}, lounge:{x:50,y:82}, racks:{x:78,y:18}, studio:{x:80,y:62} };
-    const FLOW = ["канал","gateway","grok","tools","память","ответ"];
+    const FLOW = ["channel","gateway","grok","tools","memory","reply"];
     let state = { host:{name:"GROK BOT HOST"}, agents:[] };
     let activeFlow = 0;
     const roomKeys = Object.keys(ROOMS);
@@ -107,15 +107,15 @@
     const metrics = document.getElementById("metrics");
     function jitter(room){ const b = ROOMS[room] || ROOMS["desk-c"]; return { x:b.x+(Math.random()*6-3), y:b.y+(Math.random()*5-2) }; }
     function renderFlow(){ flowBox.innerHTML = FLOW.map((n,i)=>`<span class="node ${i===activeFlow?"on":""}">${n}</span>`+(i<FLOW.length-1?'<span class="arrow">→</span>':'')).join(""); }
-    function pushEvent(text){ const t=new Date().toLocaleTimeString("ru-RU",{hour12:false}); const el=document.createElement("div"); el.className="evt"; el.innerHTML=`<time>${t}</time>${text}`; feed.prepend(el); while(feed.children.length>8) feed.lastChild.remove(); }
-    function renderMetrics(ok){ const cpu=18+Math.round(Math.random()*22), ram=41+Math.round(Math.random()*17), sess=3+Math.round(Math.random()*4), tok=12+Math.round(Math.random()*9); metrics.innerHTML=`<div class="metric"><span>Gateway</span><strong>${ok?"LIVE":"DEMO"}</strong><div class="bar"><i style="width:${ok?88:36}%"></i></div></div><div class="metric"><span>CPU</span><strong>${cpu}%</strong><div class="bar"><i style="width:${cpu}%"></i></div></div><div class="metric"><span>RAM</span><strong>${ram}%</strong><div class="bar"><i style="width:${ram}%"></i></div></div><div class="metric"><span>Сессии / токены</span><strong>${sess} · ${tok}k</strong><div class="bar"><i style="width:${30+sess*8}%"></i></div></div>`; }
+    function pushEvent(text){ const t=new Date().toLocaleTimeString("en-GB",{hour12:false}); const el=document.createElement("div"); el.className="evt"; el.innerHTML=`<time>${t}</time>${text}`; feed.prepend(el); while(feed.children.length>8) feed.lastChild.remove(); }
+    function renderMetrics(ok){ const cpu=18+Math.round(Math.random()*22), ram=41+Math.round(Math.random()*17), sess=3+Math.round(Math.random()*4), tok=12+Math.round(Math.random()*9); metrics.innerHTML=`<div class="metric"><span>Gateway</span><strong>${ok?"LIVE":"DEMO"}</strong><div class="bar"><i style="width:${ok?88:36}%"></i></div></div><div class="metric"><span>CPU</span><strong>${cpu}%</strong><div class="bar"><i style="width:${cpu}%"></i></div></div><div class="metric"><span>RAM</span><strong>${ram}%</strong><div class="bar"><i style="width:${ram}%"></i></div></div><div class="metric"><span>Sessions / tokens</span><strong>${sess} · ${tok}k</strong><div class="bar"><i style="width:${30+sess*8}%"></i></div></div>`; }
     function renderAgents(){ floor.innerHTML=""; roster.innerHTML=""; state.agents.forEach((agent,idx)=>{ if(agent.room==="ops") agent.room = idx%2?"desk-b":"desk-c"; const pos=jitter(agent.room); const el=document.createElement("div"); el.className="agent "+(agent.status==="idle"?"idle":""); el.style.left=pos.x+"%"; el.style.top=pos.y+"%"; el.innerHTML=`<div class="bubble">${agent.task}</div><div class="sprite" style="--color:${agent.color};--hair:${idx%2?"#0b1220":"#3f2d1c"}"><div class="hair"></div><div class="head"></div><div class="body"></div><div class="leg l"></div><div class="leg r"></div></div><div class="tag">${agent.name}</div>`; el.onclick=()=>{ document.querySelectorAll(".agent").forEach(a=>a.classList.remove("talk")); el.classList.add("talk"); pushEvent(`<b>${agent.name}</b> — ${agent.task}`); }; floor.appendChild(el); const row=document.createElement("div"); row.className="row"; row.innerHTML=`<span style="width:10px;height:10px;border-radius:99px;background:${agent.color}"></span><div><div class="name">${agent.name}</div><div class="role">${agent.role}</div></div><span class="pill ${agent.status}">${agent.status}</span>`; roster.appendChild(row); }); }
-    function wander(){ const busy=state.agents.filter(a=>a.status!=="idle"); if(!busy.length) return; const agent=busy[Math.floor(Math.random()*busy.length)]; const next=roomKeys[Math.floor(Math.random()*roomKeys.length)]; agent.room=next; const tasks={warroom:"собирает ответ",kitchen:"пауза / контекст","desk-a":"вызов tool","desk-b":"пишет в канал","desk-c":"смотрит сессию",lounge:"ждёт шаг",racks:"health",studio:"обновил память"}; agent.task=tasks[next]; renderAgents(); const nodes=document.querySelectorAll(".agent"); if(nodes[0]) nodes[Math.floor(Math.random()*nodes.length)].classList.add("talk"); pushEvent(`${agent.name} → ${next} · ${agent.task}`); activeFlow=(activeFlow+1)%FLOW.length; renderFlow(); }
+    function wander(){ const busy=state.agents.filter(a=>a.status!=="idle"); if(!busy.length) return; const agent=busy[Math.floor(Math.random()*busy.length)]; const next=roomKeys[Math.floor(Math.random()*roomKeys.length)]; agent.room=next; const tasks={warroom:"composing reply",kitchen:"pause / context","desk-a":"tool call","desk-b":"writing to channel","desk-c":"checking session",lounge:"waiting for step",racks:"health",studio:"updated memory"}; agent.task=tasks[next]; renderAgents(); const nodes=document.querySelectorAll(".agent"); if(nodes[0]) nodes[Math.floor(Math.random()*nodes.length)].classList.add("talk"); pushEvent(`${agent.name} → ${next} · ${agent.task}`); activeFlow=(activeFlow+1)%FLOW.length; renderFlow(); }
     async function boot(){ try{ const res=await fetch("./agents.json",{cache:"no-store"}); if(res.ok){ const data=await res.json(); if(data.agents) state=data; document.getElementById("modeLabel").textContent="agents.json · "+(data.host?.name||"host"); } }catch(_){ }
       const healthUrl=window.OBSERVATORY?.healthUrl; let hostOk=false;
-      if(healthUrl){ try{ const h=await fetch(healthUrl,{cache:"no-store"}); hostOk=h.ok; document.getElementById("modeLabel").textContent=hostOk?"gateway /health live":"health недоступен"; }catch(_){ document.getElementById("modeLabel").textContent="нет /health · демо"; } }
-      renderAgents(); renderFlow(); renderMetrics(hostOk); pushEvent("смена открыта · Grok Bot host"); setInterval(wander,2800); setInterval(()=>renderMetrics(hostOk),5000); }
-    setInterval(()=>{ document.getElementById("clock").textContent=new Date().toLocaleTimeString("ru-RU",{hour12:false}); },1000);
+      if(healthUrl){ try{ const h=await fetch(healthUrl,{cache:"no-store"}); hostOk=h.ok; document.getElementById("modeLabel").textContent=hostOk?"gateway /health live":"health unavailable"; }catch(_){ document.getElementById("modeLabel").textContent="no /health · demo"; } }
+      renderAgents(); renderFlow(); renderMetrics(hostOk); pushEvent("shift open · Grok Bot host"); setInterval(wander,2800); setInterval(()=>renderMetrics(hostOk),5000); }
+    setInterval(()=>{ document.getElementById("clock").textContent=new Date().toLocaleTimeString("en-GB",{hour12:false}); },1000);
     boot();
   </script>
 </body>

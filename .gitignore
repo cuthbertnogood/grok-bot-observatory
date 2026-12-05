@@ -1,0 +1,16 @@
+.basic-auth
+ngrok-traffic-policy.yml
+__pycache__/
+*.pyc
+aisolo
+app
+*.bak
+*.bak-*
+ingest.jsonl
+server-8088.log
+server-8088.log.*
+server-8088.out
+server-8088.out.*
+server-8088.pid
+status.json
+tts-cache/

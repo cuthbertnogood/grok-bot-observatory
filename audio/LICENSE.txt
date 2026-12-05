@@ -1,0 +1,25 @@
+All ambient beds under audio/ are CC0 or self-generated (no Blizzard VO/music).
+Active pool is space / sci-fi / Korhal-orbit with energetic space-EDM pulse beds
+(bright pads, soft kicks/hats, sci-fi arps — not generic club).
+
+Legacy CC0 (OpenGameArt / packs; still on disk, some still in pool):
+  factory-ambiance.ogg — "Factory ambiance" by qubodup / OpenGameArt — CC0 (legacy; not in active space pool)
+  scifi-pulse.ogg — from "Dark Sci-Fi Audio Pack" by SRG774 — CC0
+  busy-cyberworld.ogg — "Scifi City - Ambient Loop" by TinyWorlds / OpenGameArt — CC0
+
+Self-generated procedural beds (ffmpeg lavfi; Korhal observatory, CC0):
+  Space / orbit pool:
+    orbital-hum.ogg, starfield-pad.ogg, vacuum-hiss.ogg, comet-whisper.ogg,
+    ion-drift.ogg, nav-beacon.ogg, thruster-idle.ogg, crystal-orbit.ogg,
+    deep-void.ogg, life-support.ogg
+  Shared pads also used:
+    shield-hum.ogg, night-ops.ogg, power-drone.ogg, consoles-idle.ogg
+  Space-EDM / cyber pulse (soft kick+hat+arp, stream-safe):
+    korhal-pulse.ogg, cyber-orbit.ogg, ion-drive.ogg, nebula-beat.ogg,
+    warp-arp.ogg, plasma-pad.ogg, station-drive.ogg, starforge.ogg
+  Older industrial beds kept on disk only (not in active space pool):
+    reactor-hum.ogg, vent-wash.ogg, machine-rumble.ogg, corridor-air.ogg,
+    relay-ticks.ogg, hanger-bay.ogg
+
+Remaster 2026-10-07-0233: vacuum-hiss regenerated as soft low vacuum pad (no white-noise hiss);
+comet-whisper denoise+lowpass to cut residual air hiss. Pool VOL/duck unchanged.

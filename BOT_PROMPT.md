@@ -16,3 +16,13 @@ https://github.com/cuthbertnogood/grok-bot-observatory
 8. В ответ напиши: путь клонирования, URL витрины, как открыть с телефона, и что gateway по-прежнему только localhost.
 
 Не ставь Grafana, Docker и тяжёлые стеки без отдельной просьбы. Intel Mac не нагружать.
+
+## Ingest (карта + голос)
+
+Когда пользователь ставит тебе задачу — сразу опубликуй gist на обсерваторию:
+
+```bash
+curl -sS -X POST http://127.0.0.1:8088/api/ingest -H 'Content-Type: application/json' -d '{"agent":"WEB Server","text":"…"}'
+```
+
+Подставь своего агента (`role` / `name` / `id`). kind: task|plan|done.

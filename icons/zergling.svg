@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Self-drawn CC0-style zergling silhouettes for Korhal map FX (not Blizzard assets). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 32" width="48" height="32">
+  <defs>
+    <linearGradient id="zbody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="55%" stop-color="#7e22ce"/>
+      <stop offset="100%" stop-color="#3b0764"/>
+    </linearGradient>
+    <linearGradient id="zclaw" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e9d5ff"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <!-- legs -->
+  <path d="M14 22 L10 30 L13 30 L16 24 Z" fill="#4c1d95"/>
+  <path d="M22 23 L20 31 L23 31 L25 24 Z" fill="#5b21b6"/>
+  <path d="M28 22 L30 31 L33 31 L31 23 Z" fill="#4c1d95"/>
+  <!-- body -->
+  <ellipse cx="24" cy="16" rx="12" ry="8" fill="url(#zbody)"/>
+  <ellipse cx="24" cy="15" rx="8" ry="5" fill="#581c87" opacity=".55"/>
+  <!-- head / carapace spike -->
+  <path d="M32 10 L42 8 L38 14 L44 16 L36 18 L40 22 L30 18 Z" fill="url(#zclaw)"/>
+  <circle cx="34" cy="14" r="2.2" fill="#fef08a"/>
+  <circle cx="34.6" cy="13.6" r=".7" fill="#0b1220"/>
+  <!-- dorsal spines -->
+  <path d="M18 10 L16 2 L20 9 Z" fill="#a855f7"/>
+  <path d="M22 8 L21 1 L25 8 Z" fill="#c084fc"/>
+  <path d="M26 9 L27 2 L29 9 Z" fill="#a855f7"/>
+  <!-- tail -->
+  <path d="M12 16 L4 12 L6 18 L3 22 L12 20 Z" fill="#6b21a8"/>
+</svg>

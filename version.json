@@ -1,0 +1,6 @@
+{
+  "version": "v2026.10.07-0233",
+  "label": "v2026.10.07-0233",
+  "builtAt": "2026-10-07T02:33:09+03:00",
+  "notes": "Ambient anti-hiss: remaster vacuum-hiss (soft low pad, no WN) + denoise/LP comet-whisper; keep VOL=0.48 duck=0.40"
+}

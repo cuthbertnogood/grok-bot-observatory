@@ -10,9 +10,12 @@ This is **not** the Control UI and **not** a gateway admin panel. Safe to expose
 
 | File | Role |
 | --- | --- |
-| [`index.html`](index.html) | Static observatory page |
-| [`agents.json`](agents.json) | Shift roster: rooms, roles, tasks |
-| `office.jpg` | Optional office map (grid fallback if missing) |
+| [`index.html`](index.html) | Korhal Command page (agents walk as StarCraft heroes) |
+| [`agents.json`](agents.json) | Shift roster: rooms, roles, tasks, sprite paths |
+| [`icons/`](icons/) | Hero sprites (front, side, back) |
+| [`backgrounds/`](backgrounds/) | Map backgrounds (Korhal, Aiur, Char) |
+| [`audio/`](audio/) | Ambient audio |
+| [`server.py`](server.py) | Local observatory server |
 | [`BOT_PROMPT.md`](BOT_PROMPT.md) | Prompt you can hand to Grok Bot / OpenClaw to deploy this |
 
 ## Quick start on the host
@@ -73,3 +76,50 @@ python3 -m http.server 8088 --bind 127.0.0.1
 Открыть: `http://127.0.0.1:8088`
 
 Наружу отдавай только этот порт через Tailscale Serve или Caddy с basic auth. Не проксируй `18789`.
+
+
+### Состав смены и спрайты
+
+Править `agents.json`. Комнаты: `warroom`, `kitchen`, `desk-a`, `desk-b`, `desk-c`, `lounge`, `racks`, `studio`.
+
+Спрайты героев StarCraft — в `icons/` (вид спереди, сбоку и сзади). Фоны карты — в `backgrounds/`. Амбиент — в `audio/`. Сервер: `server.py`, запуск: `./start-observatory.sh`.
+
+### Публикация задачи на карту (ingest)
+
+Когда пользователь ставит задачу агенту — обсерватория должна **сразу** показать gist и озвучить его (не ждать stale audit).
+
+```bash
+curl -sS -X POST http://127.0.0.1:8088/api/ingest \
+  -H 'Content-Type: application/json' \
+  -d '{"agent":"WEB Server","text":"краткий gist задачи"}'
+```
+
+Алиасы: `/api/task`. Поля: `agent`|`agentId`|`agentName` (id / name / role / fleetId), `text`|`summary`, `kind`?: `task`|`plan`|`done`.
+
+CLI: `python3 /home/box/grok-bot-observatory/ingest_activity.py -a "WEB Server" -t "gist"`
+
+### Тесты после запуска
+
+```bash
+./test.sh
+# или вместе со стартом сервера:
+./start-observatory.sh
+```
+
+Проверяют: синтаксис JS, agents.json, иконки (включая side/back), очередь речи, HTTP API.
+
+### Озвучка
+
+Talk/reply/store баблы выбираются локально (`local_voice.py` / `pickFresh` в `index.html`). TTS: Nova RVC через `POST /api/tts`, кэш в `tts-cache/` (в репозиторий не входит).
+
+## Ingest, tests, and voice
+
+Post a task gist to the map (and speak it) without waiting for a stale audit:
+
+```bash
+curl -sS -X POST http://127.0.0.1:8088/api/ingest \
+  -H 'Content-Type: application/json' \
+  -d '{"agent":"WEB Server","text":"short task gist"}'
+```
+
+Hero sprites live in `icons/` (front, side, and back). Map backgrounds are in `backgrounds/`, ambient audio in `audio/`. Run `./start-observatory.sh` or `./test.sh` after changes. TTS cache (`tts-cache/`) is not committed.

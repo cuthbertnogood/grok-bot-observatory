@@ -39,26 +39,26 @@ PLACEHOLDER_NAMES = {
 
 # Unused StarCraft heroes with race + fallback icon (must exist under icons/).
 HERO_POOL: list[dict[str, str]] = [
-    {"name": "Abathur", "race": "zerg", "icon": "icons/infestor.png"},
-    {"name": "Fenix", "race": "protoss", "icon": "icons/artanis.png"},
-    {"name": "Stetmann", "race": "terran", "icon": "icons/science-vessel.png"},
-    {"name": "Rohana", "race": "protoss", "icon": "icons/selendis.png"},
-    {"name": "Alarak", "race": "protoss", "icon": "icons/dark-templar.png"},
-    {"name": "Vorazun", "race": "protoss", "icon": "icons/zeratul.png"},
-    {"name": "Dehaka", "race": "zerg", "icon": "icons/hydralisk.png"},
-    {"name": "Stukov", "race": "zerg", "icon": "icons/overlord.png"},
-    {"name": "Kerrigan", "race": "zerg", "icon": "icons/queen.png"},
-    {"name": "Tassadar", "race": "protoss", "icon": "icons/high-templar.png"},
-    {"name": "Zagara", "race": "zerg", "icon": "icons/queen.png"},
-    {"name": "Primal Queen", "race": "zerg", "icon": "icons/hydralisk.png"},
-    {"name": "Phoenix", "race": "protoss", "icon": "icons/karax.png"},
-    {"name": "Orlan", "race": "terran", "icon": "icons/ghost.png"},
-    {"name": "Mira Han", "race": "terran", "icon": "icons/nova.png"},
-    {"name": "Gabriel Tosh", "race": "terran", "icon": "icons/tychus.png"},
-    {"name": "Egon Stetmann", "race": "terran", "icon": "icons/raven.png"},
-    {"name": "Urun", "race": "protoss", "icon": "icons/artanis.png"},
-    {"name": "Mohandar", "race": "protoss", "icon": "icons/zeratul.png"},
-    {"name": "Niadra", "race": "zerg", "icon": "icons/infestor.png"},
+    {"name": "Abathur", "race": "zerg", "icon": "icons/infestor.svg"},
+    {"name": "Fenix", "race": "protoss", "icon": "icons/artanis.svg"},
+    {"name": "Stetmann", "race": "terran", "icon": "icons/science-vessel.svg"},
+    {"name": "Rohana", "race": "protoss", "icon": "icons/selendis.svg"},
+    {"name": "Alarak", "race": "protoss", "icon": "icons/dark-templar.svg"},
+    {"name": "Vorazun", "race": "protoss", "icon": "icons/zeratul.svg"},
+    {"name": "Dehaka", "race": "zerg", "icon": "icons/hydralisk.svg"},
+    {"name": "Stukov", "race": "zerg", "icon": "icons/overlord.svg"},
+    {"name": "Kerrigan", "race": "zerg", "icon": "icons/queen.svg"},
+    {"name": "Tassadar", "race": "protoss", "icon": "icons/high-templar.svg"},
+    {"name": "Zagara", "race": "zerg", "icon": "icons/queen.svg"},
+    {"name": "Primal Queen", "race": "zerg", "icon": "icons/hydralisk.svg"},
+    {"name": "Phoenix", "race": "protoss", "icon": "icons/karax.svg"},
+    {"name": "Orlan", "race": "terran", "icon": "icons/ghost.svg"},
+    {"name": "Mira Han", "race": "terran", "icon": "icons/nova.svg"},
+    {"name": "Gabriel Tosh", "race": "terran", "icon": "icons/tychus.svg"},
+    {"name": "Egon Stetmann", "race": "terran", "icon": "icons/raven.svg"},
+    {"name": "Urun", "race": "protoss", "icon": "icons/artanis.svg"},
+    {"name": "Mohandar", "race": "protoss", "icon": "icons/zeratul.svg"},
+    {"name": "Niadra", "race": "zerg", "icon": "icons/infestor.svg"},
 ]
 
 COLOR_POOL = [
@@ -75,28 +75,28 @@ PREFERRED: dict[str, dict[str, str]] = {
         "name": "Rory Swann",
         "race": "terran",
         "room": "desk-c",
-        "icon": "icons/siege-tank.png",
+        "icon": "icons/siege-tank.svg",
         "task": "прикладной контур / мастерская",
     },
     "ai solo engineering": {
         "name": "Abathur",
         "race": "zerg",
         "room": "racks",
-        "icon": "icons/infestor.png",
+        "icon": "icons/infestor.svg",
         "task": "эволюция соло-инженерного контура",
     },
     "ai solo": {
         "name": "Fenix",
         "race": "protoss",
         "room": "desk-a",
-        "icon": "icons/artanis.png",
+        "icon": "icons/artanis.svg",
         "task": "соло-миссии флота",
     },
     "architect": {
         "name": "Stetmann",
         "race": "terran",
         "room": "studio",
-        "icon": "icons/science-vessel.png",
+        "icon": "icons/science-vessel.svg",
         "task": "схемы процессов и архитектура",
     },
 }
@@ -242,7 +242,7 @@ def pick_hero(used_names: set[str], preferred: dict[str, str] | None = None) -> 
         return {
             "name": preferred["name"],
             "race": preferred.get("race") or "terran",
-            "icon": preferred.get("icon") or "icons/adjutant.png",
+            "icon": preferred.get("icon") or "icons/adjutant.svg",
         }
     for hero in HERO_POOL:
         if hero["name"] not in used_names:
@@ -251,7 +251,7 @@ def pick_hero(used_names: set[str], preferred: dict[str, str] | None = None) -> 
     n = 1
     while f"Unit-{n}" in used_names:
         n += 1
-    return {"name": f"Unit-{n}", "race": "terran", "icon": "icons/adjutant.png"}
+    return {"name": f"Unit-{n}", "race": "terran", "icon": "icons/adjutant.svg"}
 
 
 def duty_from_profile(profile: dict[str, Any], fallback: str = "на связи с флотом") -> str:
@@ -516,7 +516,7 @@ def sync_agents(*, force: bool = False, quiet: bool = False) -> dict[str, Any]:
             race = (pref or {}).get("race") or hero["race"] or next_race(agents)
             icon = (pref or {}).get("icon") or hero["icon"]
             if not (ROOT / icon).is_file():
-                icon = "icons/adjutant.png"
+                icon = "icons/adjutant.svg"
             task = (pref or {}).get("task") or duty_from_profile(bot)
 
             entry = {

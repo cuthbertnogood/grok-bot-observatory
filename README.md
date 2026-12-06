@@ -10,11 +10,10 @@ This is **not** the Control UI and **not** a gateway admin panel. Safe to expose
 
 | File | Role |
 | --- | --- |
-| [`index.html`](index.html) | Korhal Command page (agents walk as StarCraft heroes) |
-| [`agents.json`](agents.json) | Shift roster: rooms, roles, tasks, sprite paths |
-| [`icons/`](icons/) | Hero sprites (front, side, back) |
-| [`backgrounds/`](backgrounds/) | Map backgrounds (Korhal, Aiur, Char) |
-| [`audio/`](audio/) | Ambient audio |
+| [`index.html`](index.html) | Korhal Command page (agents walk as StarCraft-themed units) |
+| [`agents.json`](agents.json) | Shift roster: rooms, roles, tasks, icon paths (`icon` → `icons/*.svg`) |
+| [`icons/`](icons/) | Original SVG sprites (front, side, back) — CC0, see `icons/LICENSE.txt` |
+| [`audio/`](audio/) | Ambient audio (CC0 / self-gen, see `audio/LICENSE.txt`) |
 | [`server.py`](server.py) | Local observatory server |
 | [`BOT_PROMPT.md`](BOT_PROMPT.md) | Prompt you can hand to Grok Bot / OpenClaw to deploy this |
 
@@ -47,6 +46,8 @@ Update `agents.json`. Rooms: `warroom`, `kitchen`, `desk-a`, `desk-b`, `desk-c`,
 
 MIT.
 
+Sprites: CC0 / original, see `icons/LICENSE.txt`. No Blizzard assets. Audio: see `audio/LICENSE.txt`.
+
 ---
 
 ## На русском
@@ -61,7 +62,7 @@ MIT.
 
 - `index.html` — страница
 - `agents.json` — состав смены, комнаты, задачи
-- `office.jpg` — опциональная карта офиса (если нет, рисуется сетка)
+- карта — CSS grid-fallback (PNG-фонов нет)
 - `BOT_PROMPT.md` — текст для Grok Bot / OpenClaw
 
 ### Развёртывание
@@ -82,7 +83,7 @@ python3 -m http.server 8088 --bind 127.0.0.1
 
 Править `agents.json`. Комнаты: `warroom`, `kitchen`, `desk-a`, `desk-b`, `desk-c`, `lounge`, `racks`, `studio`.
 
-Спрайты героев StarCraft — в `icons/` (вид спереди, сбоку и сзади). Фоны карты — в `backgrounds/`. Амбиент — в `audio/`. Сервер: `server.py`, запуск: `./start-observatory.sh`.
+Спрайты — оригинальные SVG в `icons/` (front/side/back), CC0, см. `icons/LICENSE.txt`. Blizzard-ассетов нет. Фон карты — CSS grid-fallback (без PNG карт). Амбиент — в `audio/`. Сервер: `server.py`, запуск: `./start-observatory.sh`.
 
 ### Публикация задачи на карту (ingest)
 
@@ -122,4 +123,4 @@ curl -sS -X POST http://127.0.0.1:8088/api/ingest \
   -d '{"agent":"WEB Server","text":"short task gist"}'
 ```
 
-Hero sprites live in `icons/` (front, side, and back). Map backgrounds are in `backgrounds/`, ambient audio in `audio/`. Run `./start-observatory.sh` or `./test.sh` after changes. TTS cache (`tts-cache/`) is not committed.
+Sprites: CC0 / original SVG in `icons/` (front, side, back) — see `icons/LICENSE.txt`. No Blizzard assets. Map uses CSS grid-fallback (no map PNG). Ambient audio in `audio/`. Run `./start-observatory.sh` or `./test.sh` after changes. TTS cache (`tts-cache/`) is not committed.

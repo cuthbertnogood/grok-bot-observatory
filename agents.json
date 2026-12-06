@@ -30,7 +30,7 @@
       "task": "держит командную витрину флота",
       "room": "warroom",
       "color": "#60a5fa",
-      "icon": "icons/adjutant.png",
+      "icon": "icons/adjutant.svg",
       "fleetId": "fca1321c-2984-4911-8c03-22cc53f4fa51"
     },
     {
@@ -43,7 +43,7 @@
       "task": "сканирует web-контур",
       "room": "racks",
       "color": "#93c5fd",
-      "icon": "icons/science-vessel.png",
+      "icon": "icons/science-vessel.svg",
       "fleetId": "d137e39f-b19b-4b79-9b66-a44db3eae9a4"
     },
     {
@@ -56,7 +56,7 @@
       "task": "скрытая админка по системам",
       "room": "desk-a",
       "color": "#38bdf8",
-      "icon": "icons/ghost.png",
+      "icon": "icons/ghost.svg",
       "fleetId": "5ca1bb24-f42e-428e-acfc-16c56fa65f4b"
     },
     {
@@ -69,7 +69,7 @@
       "task": "штаб: дайджест и календарь",
       "room": "desk-c",
       "color": "#7dd3fc",
-      "icon": "icons/horner.png",
+      "icon": "icons/horner.svg",
       "fleetId": "a9704ac9-2656-42b8-9a7f-bd135618fd17"
     },
     {
@@ -82,7 +82,7 @@
       "task": "тёмная разведка: веб, X, новости",
       "room": "kitchen",
       "color": "#a78bfa",
-      "icon": "icons/zeratul.png",
+      "icon": "icons/zeratul.svg",
       "fleetId": "e3ef0484-4d19-4628-8c30-5c384b51e4a9"
     },
     {
@@ -95,7 +95,7 @@
       "task": "доставляет почту и алерты",
       "room": "warroom",
       "color": "#94a3b8",
-      "icon": "icons/medivac.png",
+      "icon": "icons/medivac.svg",
       "fleetId": "9e0b54c5-b237-4e52-a6eb-c6ca9cd30784"
     },
     {
@@ -108,7 +108,7 @@
       "task": "маршрутизация сообщений",
       "room": "racks",
       "color": "#cbd5e1",
-      "icon": "icons/raven.png",
+      "icon": "icons/raven.svg",
       "fleetId": "d9be69ff-5226-4fca-a34f-9d8e975b20b3"
     },
     {
@@ -121,7 +121,7 @@
       "task": "репортажи для Дзена",
       "room": "desk-a",
       "color": "#f9a8d4",
-      "icon": "icons/lockwell.png",
+      "icon": "icons/lockwell.svg",
       "fleetId": "8abb5b85-60f8-4bb6-b7df-31daa44f6387"
     },
     {
@@ -134,7 +134,7 @@
       "task": "голосовой контур флота",
       "room": "desk-b",
       "color": "#fde68a",
-      "icon": "icons/selendis.png",
+      "icon": "icons/selendis.svg",
       "fleetId": "e5658023-ed68-46cb-b9da-8e5c346f5ccc"
     },
     {
@@ -147,7 +147,7 @@
       "task": "прикладной контур / мастерская",
       "room": "desk-c",
       "color": "#fdba74",
-      "icon": "icons/siege-tank.png",
+      "icon": "icons/siege-tank.svg",
       "fleetId": "f5a0d08c-f2a3-420b-a0b1-00079dca1717",
       "unit": "Application"
     },
@@ -161,7 +161,7 @@
       "task": "выгрузка и доставка файлов",
       "room": "lounge",
       "color": "#86efac",
-      "icon": "icons/dropship.png",
+      "icon": "icons/dropship.svg",
       "fleetId": "a53fb549-8377-4f0a-abcc-e9240be985ab"
     },
     {
@@ -174,7 +174,7 @@
       "task": "контроль безопасности периметра",
       "room": "studio",
       "color": "#ef4444",
-      "icon": "icons/tychus.png",
+      "icon": "icons/tychus.svg",
       "fleetId": "18cfd075-97b5-4a79-a607-9f4a3fd8529a"
     },
     {
@@ -187,7 +187,7 @@
       "task": "эволюция соло-инженерного контура",
       "room": "racks",
       "color": "#34d399",
-      "icon": "icons/infestor.png",
+      "icon": "icons/infestor.svg",
       "fleetId": "9bf262c8-f68b-4747-b58d-53fe9f162ba5"
     },
     {
@@ -200,7 +200,7 @@
       "task": "соло-миссии флота",
       "room": "desk-a",
       "color": "#2dd4bf",
-      "icon": "icons/artanis.png",
+      "icon": "icons/artanis.svg",
       "fleetId": "a459d6ef-a901-41c2-9ecb-4dbc874bf383"
     },
     {
@@ -213,7 +213,7 @@
       "task": "схемы процессов и архитектура",
       "room": "studio",
       "color": "#818cf8",
-      "icon": "icons/science-vessel.png",
+      "icon": "icons/science-vessel.svg",
       "fleetId": "cb29ce8f-2754-4a5e-b5fe-e43a9cb9c485"
     },
     {
@@ -226,7 +226,7 @@
       "task": "Единый хранитель и поставщик русского мата для Grok Bot Observatory и…",
       "room": "kitchen",
       "color": "#2563eb",
-      "icon": "icons/selendis.png",
+      "icon": "icons/selendis.svg",
       "fleetId": "53f2a2de-eb14-45fd-965c-f30a1f8a597a"
     },
     {
@@ -239,7 +239,7 @@
       "task": "super admin for grog bots",
       "room": "desk-b",
       "color": "#f59e0b",
-      "icon": "icons/dark-templar.png",
+      "icon": "icons/dark-templar.svg",
       "fleetId": "10a1238a-17fd-4fe8-b40e-40f7ac1f2897"
     },
     {
@@ -252,7 +252,7 @@
       "task": "# Orchestrator",
       "room": "lounge",
       "color": "#fb7185",
-      "icon": "icons/zeratul.png",
+      "icon": "icons/zeratul.svg",
       "fleetId": "4c1323e1-4e78-43be-b226-05b1967e147c"
     },
     {
@@ -265,7 +265,7 @@
       "task": "# Orchestrator",
       "room": "warroom",
       "color": "#a855f7",
-      "icon": "icons/hydralisk.png",
+      "icon": "icons/hydralisk.svg",
       "fleetId": "e47cdc11-049f-4536-af0f-e054e5935ac4"
     },
     {
@@ -278,7 +278,7 @@
       "task": "на связи с флотом",
       "room": "kitchen",
       "color": "#c084fc",
-      "icon": "icons/overlord.png",
+      "icon": "icons/overlord.svg",
       "fleetId": "43230147-0878-42c1-ac3b-227bf6989046"
     },
     {
@@ -291,7 +291,7 @@
       "task": "на связи с флотом",
       "room": "desk-b",
       "color": "#84cc16",
-      "icon": "icons/queen.png",
+      "icon": "icons/queen.svg",
       "fleetId": "4d8c502d-1d15-443a-85ee-16d911f993fb"
     },
     {
@@ -304,7 +304,7 @@
       "task": "на связи с флотом",
       "room": "desk-c",
       "color": "#65a30d",
-      "icon": "icons/high-templar.png",
+      "icon": "icons/high-templar.svg",
       "fleetId": "4c12eb17-f6fc-4a8e-ac47-f906439c1977"
     }
   ]

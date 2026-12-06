@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ru" translate="no">
+<html lang="en" translate="no">
 <head>
   <meta name="google" content="notranslate">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Korhal Command — флот AI SecForce</title>
-  <meta name="description" content="Флот агентов AI SecForce в облике персонажей StarCraft." />
+  <title>Korhal Command — AI SecForce fleet</title>
+  <meta name="description" content="AI SecForce agent fleet themed as original StarCraft-inspired unit sprites." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -152,7 +152,7 @@
     .grid { display: contents; }
     .panel { background: linear-gradient(180deg, #121722, #0d1118); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
     .panel h2 { margin: 0; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
-    .map-bg { position: absolute; inset: 0; width: 100%; height: 100%; background-color: #0b0e14; background-image: linear-gradient(rgba(7,8,12,.32), rgba(7,8,12,.42)), url("./backgrounds/korhal.png"); background-size: cover; background-position: center; background-repeat: no-repeat; z-index: 0; pointer-events: none; }
+    .map-bg { position: absolute; inset: 0; width: 100%; height: 100%; background-color: #0b0e14; background-image: linear-gradient(rgba(7,8,12,.18), rgba(7,8,12,.38)), radial-gradient(circle at 18% 40%, #1b2740 0 70px, transparent 71px), radial-gradient(circle at 78% 18%, #10261d 0 60px, transparent 61px), repeating-linear-gradient(0deg, #141a24 0 31px, #0e131c 31px 32px), repeating-linear-gradient(90deg, #141a24 0 31px, #0e131c 31px 32px); background-size: auto; background-position: center; background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat; z-index: 0; pointer-events: none; }
     .floor-agents { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; background: transparent; }
     .buildings { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
     .building {
@@ -532,25 +532,25 @@
     <header>
       <div>
         <div class="kicker">StarCraft × AI SecForce · Koprulu fleet</div>
-        <h1 class="title-line"><span class="title-text">Korhal Command</span> <span class="ver-badge" id="appVersion" title="Версия UI для контроля апдейтов на трансляции">build <b>v2026.10.07-0233</b></span></h1>
-        <div class="sub">Флот ботов в облике героев StarCraft. Реальные имена — в составе флота под картой.</div>
+        <h1 class="title-line"><span class="title-text">Korhal Command</span> <span class="ver-badge" id="appVersion" title="UI build for stream update checks">build <b>v2026.10.07-0233</b></span></h1>
+        <div class="sub">Bot fleet as StarCraft-inspired heroes. Real names are in the roster under the map.</div>
       </div>
       <div class="live">
-        <div class="res-bar" id="resBar" title="Ресурсы флота">
-          <span class="res-item minerals" title="Minerals — сырые находки и разведданные"><i class="res-ico minerals" aria-hidden="true"></i> Minerals <strong id="resMinerals">0</strong></span>
-          <span class="res-item vespene" title="Vespene — анализ, проверки, энергия канала"><i class="res-ico vespene" aria-hidden="true"></i> Vespene <strong id="resVespene">0</strong></span>
-          <span class="res-item tech" title="Tech — готовые сводки и знания в архиве"><i class="res-ico tech" aria-hidden="true"></i> Tech <strong id="resTech">0</strong></span>
+        <div class="res-bar" id="resBar" title="Fleet resources">
+          <span class="res-item minerals" title="Minerals — raw findings and recon"><i class="res-ico minerals" aria-hidden="true"></i> Minerals <strong id="resMinerals">0</strong></span>
+          <span class="res-item vespene" title="Vespene — analysis, checks, channel energy"><i class="res-ico vespene" aria-hidden="true"></i> Vespene <strong id="resVespene">0</strong></span>
+          <span class="res-item tech" title="Tech — finished briefs and archive knowledge"><i class="res-ico tech" aria-hidden="true"></i> Tech <strong id="resTech">0</strong></span>
         </div>
         <span class="dot"></span>
         <div>
-          <div class="clock-block" title="Текущие дата и время · Europe/Moscow">
+          <div class="clock-block" title="Current date and time · Europe/Moscow">
             <div id="clockDate">—</div>
             <div id="clock">--:--:--</div>
-            <div id="clockTz">МСК</div>
+            <div id="clockTz">MSK</div>
           </div>
-          <div id="modeLabel">live · gateway /health · загрузка…</div>
+          <div id="modeLabel">live · gateway /health · loading…</div>
         </div>
-        <button type="button" class="mute-btn" id="muteBtn" title="Браузер требует жест для звука">🔇 Без звука</button>
+        <button type="button" class="mute-btn" id="muteBtn" title="Browser needs a gesture for audio">🔇 Muted</button>
       </div>
     </header>
     <div class="layout">
@@ -567,29 +567,29 @@
         </div>
         <div class="legend">
           <span><b>MAP</b> Korhal</span>
-          <span>Карта больше панели — скролл / перетаскивание</span>
-          <span>Источники = добыча · здания = сдача / переработка</span>
-          <span>Ресурсы и зоны — расшифровка под картой</span>
+          <span>Map is larger than the panel — scroll / drag</span>
+          <span>Sources = harvest · buildings = drop-off / refine</span>
+          <span>Resources and zones — glossary under the map</span>
           <span><b>T</b> terran · <b>Z</b> zerg · <b>P</b> protoss</span>
         </div>
       </section>
       <div class="below">
-        <section class="panel pad"><h2>Состав флота</h2><div class="roster" id="roster"></div></section>
-        <section class="panel pad"><h2>Поток работы</h2><div class="flow" id="flow"></div><div class="feed" id="feed"></div></section>
+        <section class="panel pad"><h2>Fleet roster</h2><div class="roster" id="roster"></div></section>
+        <section class="panel pad"><h2>Work flow</h2><div class="flow" id="flow"></div><div class="feed" id="feed"></div></section>
         <section class="panel pad status-panel" id="statusPanel">
-          <h2>Статус работ</h2>
+          <h2>Work status</h2>
           <div class="results-strip" id="resultsStrip">
-            <h3>Последние результаты</h3>
-            <div class="rs-list" id="resultsRecent"><div class="status-empty">пока пусто</div></div>
+            <h3>Latest results</h3>
+            <div class="rs-list" id="resultsRecent"><div class="status-empty">empty so far</div></div>
           </div>
           <div class="status-cols">
             <div class="status-sec done">
-              <h3>Сделано</h3>
-              <div class="status-list" id="statusDone"><div class="status-empty">пока пусто</div></div>
+              <h3>Done</h3>
+              <div class="status-list" id="statusDone"><div class="status-empty">empty so far</div></div>
             </div>
             <div class="status-sec plans">
-              <h3>Планы</h3>
-              <div class="status-list" id="statusPlans"><div class="status-empty">загрузка…</div></div>
+              <h3>Plans</h3>
+              <div class="status-list" id="statusPlans"><div class="status-empty">loading…</div></div>
             </div>
           </div>
         </section>
@@ -598,78 +598,78 @@
 
     <div class="glossary" id="glossary">
       <section class="panel pad">
-        <h2>Ресурсы — что это</h2>
+        <h2>Resources — what they mean</h2>
         <div class="gloss-list">
           <div class="gloss-item">
             <i class="res-ico minerals" aria-hidden="true"></i>
             <div>
-              <p class="title">Minerals · минералы</p>
-              <p class="desc">Сырой вход: разведка, OSINT, сканы. Агенты идут к синим кристаллам на карте, добывают и сдают в Command Center.</p>
+              <p class="title">Minerals</p>
+              <p class="desc">Raw input: recon, OSINT, scans. Agents walk to blue crystals on the map, harvest, and drop off at the Command Center.</p>
             </div>
           </div>
           <div class="gloss-item">
             <i class="res-ico vespene" aria-hidden="true"></i>
             <div>
-              <p class="title">Vespene · газ</p>
-              <p class="desc">Энергия анализа: проверки и tools. Добыча у зелёных гейзеров на карте, сдача в Refinery (kitchen).</p>
+              <p class="title">Vespene</p>
+              <p class="desc">Analysis energy: checks and tools. Harvest at green geysers, drop off at the Refinery (kitchen).</p>
             </div>
           </div>
           <div class="gloss-item">
             <i class="res-ico tech" aria-hidden="true"></i>
             <div>
-              <p class="title">Tech · технологии</p>
-              <p class="desc">Готовый продукт: сводки и знания. Можно подобрать у tech-кэша и сдать в Science Facility, либо принести пакетом в archive.</p>
+              <p class="title">Tech</p>
+              <p class="desc">Finished product: briefs and knowledge. Pick up at the tech cache and drop at the Science Facility, or deliver a packet to the archive.</p>
             </div>
           </div>
         </div>
       </section>
       <section class="panel pad">
-        <h2>Зоны / здания — зачем</h2>
+        <h2>Zones / buildings — why they exist</h2>
         <div class="zone-grid">
           <div class="zone-card">
-            <p class="zn">Источники на карте</p>
-            <p class="zs">минералы · веспен · tech-кэш</p>
-            <p class="zd">Места добычи вне зданий. Агент идёт к узлу, коротко «майнит», затем несёт груз в здание сдачи.</p>
+            <p class="zn">Sources on the map</p>
+            <p class="zs">minerals · vespene · tech cache</p>
+            <p class="zd">Harvest spots outside buildings. An agent walks to a node, briefly mines, then carries cargo to a drop-off building.</p>
           </div>
           <div class="zone-card">
             <p class="zn">Command Center</p>
-            <p class="zs">warroom · мостик</p>
-            <p class="zd">Штаб флота: приоритеты, доклады командиру, общая картина. Сюда сходятся решения и статус миссии.</p>
+            <p class="zs">warroom · bridge</p>
+            <p class="zd">Fleet HQ: priorities, commander briefings, big picture. Decisions and mission status converge here.</p>
           </div>
           <div class="zone-card">
             <p class="zn">Barracks</p>
-            <p class="zs">desk-a · производство задач</p>
-            <p class="zd">Линия исполнения: агенты берут поручения, вызывают tools, запускают рабочие шаги «в поле».</p>
+            <p class="zs">desk-a · task production</p>
+            <p class="zd">Execution line: agents take assignments, call tools, and run field work steps.</p>
           </div>
           <div class="zone-card">
             <p class="zn">Factory</p>
-            <p class="zs">desk-b · сборка ответов</p>
-            <p class="zd">Сборка и упаковка: черновики в каналы, оформленные ответы, конвейер исходящих сообщений.</p>
+            <p class="zs">desk-b · reply assembly</p>
+            <p class="zd">Assembly and packaging: drafts to channels, finished replies, outbound message conveyor.</p>
           </div>
           <div class="zone-card">
             <p class="zn">Starport</p>
-            <p class="zs">desk-c · сессии / вылеты</p>
-            <p class="zd">Наблюдение за живыми сессиями и «вылетами» задач наружу: мониторинг активного контура.</p>
+            <p class="zs">desk-c · sessions / sorties</p>
+            <p class="zd">Watching live sessions and outbound task sorties: active-loop monitoring.</p>
           </div>
           <div class="zone-card">
             <p class="zn">Refinery</p>
-            <p class="zs">kitchen · кантина</p>
-            <p class="zd">Пауза и подзарядка: короткая передышка между шагами, чтобы флот не забивал одну линию.</p>
+            <p class="zs">kitchen · canteen</p>
+            <p class="zd">Pause and recharge: a short break between steps so the fleet does not jam one lane.</p>
           </div>
           <div class="zone-card">
             <p class="zn">Bunker</p>
-            <p class="zs">lounge · ожидание</p>
-            <p class="zd">Ожидание следующего шага / idle: агент на позиции, готов принять приказ, но не грузит конвейер.</p>
+            <p class="zs">lounge · waiting</p>
+            <p class="zd">Waiting for the next step / idle: agent on station, ready for orders, not loading the conveyor.</p>
           </div>
           <div class="zone-card">
             <p class="zn">Armory</p>
             <p class="zs">racks · gateway / health</p>
-            <p class="zd">Техконтур: racks, health, сканы инфраструктуры. Отсюда чаще идут Vespene и проверка «жива ли нода».</p>
+            <p class="zd">Tech loop: racks, health, infra scans. Vespene and node-liveness checks often start here.</p>
           </div>
           <div class="zone-card">
             <p class="zn">Science Facility</p>
             <p class="zs">studio · archive</p>
-            <p class="zd">Архив знаний: куда складывают готовые сводки. Появление Tech — знак, что результат зафиксирован.</p>
+            <p class="zd">Knowledge archive: where finished briefs land. Tech appearing means a result was recorded.</p>
           </div>
         </div>
       </section>
@@ -677,15 +677,15 @@
 
         <div class="metrics" id="metrics"></div>
     
-    <section class="phrase-bar" id="phraseBar" aria-live="polite" aria-label="Эфир фраз">
+    <section class="phrase-bar" id="phraseBar" aria-live="polite" aria-label="Phrase feed">
       <div class="ph-head">
-        <h2>Эфир · фразы</h2>
-        <span class="ph-hint">логи и мат · снизу страницы</span>
+        <h2>Air · phrases</h2>
+        <span class="ph-hint">logs and chatter · bottom of page</span>
       </div>
-      <div class="phrase-list" id="phraseList"><div class="phrase-line log">канал открыт · ждём фразы…</div></div>
+      <div class="phrase-list" id="phraseList"><div class="phrase-line log">channel open · waiting for phrases…</div></div>
     </section>
 
-    <footer>Тема StarCraft · читает <code>agents.json</code>. Живой статус агентов: сервер читает gateway <code>/health</code> (порт из <code>agent-data/gateway.json</code>). Опционально UI: <code>window.OBSERVATORY = { healthUrl: "http://127.0.0.1:PORT/health" }</code>. Gateway наружу не открывать. Звук: кнопка «Звук» (autoplay policy).</footer>
+    <footer>StarCraft theme · reads <code>agents.json</code>. Live agent status: server reads gateway <code>/health</code> (port from <code>agent-data/gateway.json</code>). Optional UI: <code>window.OBSERVATORY = { healthUrl: "http://127.0.0.1:PORT/health" }</code>. Do not expose the gateway. Sound: the Sound button (autoplay policy).</footer>
   </div>
   <script>
     const ROOMS = {
@@ -694,23 +694,23 @@
       lounge:{x:36,y:80,w:26,h:12}, racks:{x:68,y:8,w:24,h:22}, studio:{x:68,y:52,w:24,h:26}
     };
     const BUILDINGS = {
-      warroom: { name: "Command Center", sub: "мостик", cls: "cc" },
-      kitchen: { name: "Refinery", sub: "энергия", cls: "refinery" },
+      warroom: { name: "Command Center", sub: "bridge", cls: "cc" },
+      kitchen: { name: "Refinery", sub: "energy", cls: "refinery" },
       "desk-a": { name: "Barracks", sub: "ops", cls: "barracks" },
       "desk-b": { name: "Factory", sub: "ops", cls: "factory" },
       "desk-c": { name: "Starport", sub: "ops", cls: "starport" },
-      lounge: { name: "Bunker", sub: "отдых", cls: "bunker" },
+      lounge: { name: "Bunker", sub: "rest", cls: "bunker" },
       racks: { name: "Armory", sub: "gateway", cls: "armory" },
       studio: { name: "Science Facility", sub: "archive", cls: "science" }
     };
     // Resource sources on the world map (%, outside building boxes)
     const RESOURCE_NODES = {
-      min1:  { x: 5,  y: 58, kind: "minerals", label: "минералы", drop: "warroom" },
-      min2:  { x: 16, y: 90, kind: "minerals", label: "минералы", drop: "warroom" },
-      min3:  { x: 54, y: 92, kind: "minerals", label: "минералы", drop: "warroom" },
-      gas1:  { x: 26, y: 5,  kind: "vespene",  label: "веспен",   drop: "kitchen" },
-      gas2:  { x: 94, y: 30, kind: "vespene",  label: "веспен",   drop: "kitchen" },
-      tech1: { x: 96, y: 74, kind: "tech",     label: "tech-кэш", drop: "studio" }
+      min1:  { x: 5,  y: 58, kind: "minerals", label: "minerals", drop: "warroom" },
+      min2:  { x: 16, y: 90, kind: "minerals", label: "minerals", drop: "warroom" },
+      min3:  { x: 54, y: 92, kind: "minerals", label: "minerals", drop: "warroom" },
+      gas1:  { x: 26, y: 5,  kind: "vespene",  label: "vespene",   drop: "kitchen" },
+      gas2:  { x: 94, y: 30, kind: "vespene",  label: "vespene",   drop: "kitchen" },
+      tech1: { x: 96, y: 74, kind: "tech",     label: "tech cache", drop: "studio" }
     };
     const resources = { minerals: 0, vespene: 0, tech: 0 };
     const fleetStatus = { done: [], plans: [], updatedAt: null };
@@ -787,9 +787,9 @@
         if(isNaN(d.getTime())) return "--:--";
         const now = Date.now();
         const diff = Math.max(0, Math.floor((now - d.getTime()) / 1000));
-        if(diff < 45) return "сейчас";
+        if(diff < 45) return "now";
         if(diff < 3600) return Math.floor(diff/60) + "м";
-        return d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Europe/Moscow" });
+        return d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Europe/Moscow" });
       } catch(_){ return "--:--"; }
     }
     function renderStatusUI(){
@@ -798,7 +798,7 @@
       const recentEl = document.getElementById("resultsRecent");
       if(doneEl){
         if(!fleetStatus.done.length){
-          doneEl.innerHTML = '<div class="status-empty">пока пусто</div>';
+          doneEl.innerHTML = '<div class="status-empty">empty so far</div>';
         } else {
           doneEl.innerHTML = fleetStatus.done.map(it=>{
             const ag = it.agent ? '<div class="sagent">'+escapeHtml(it.agent)+'</div>' : '';
@@ -808,7 +808,7 @@
       }
       if(plansEl){
         if(!fleetStatus.plans.length){
-          plansEl.innerHTML = '<div class="status-empty">нет планов</div>';
+          plansEl.innerHTML = '<div class="status-empty">no plans</div>';
         } else {
           plansEl.innerHTML = fleetStatus.plans.map(it=>{
             const ag = it.agent ? '<div class="sagent">'+escapeHtml(it.agent)+'</div>' : '';
@@ -819,7 +819,7 @@
       if(recentEl){
         const recent = (fleetStatus.done || []).slice(0, 7);
         if(!recent.length){
-          recentEl.innerHTML = '<div class="status-empty">пока пусто</div>';
+          recentEl.innerHTML = '<div class="status-empty">empty so far</div>';
         } else {
           recentEl.innerHTML = recent.map(it=>{
             const ag = it.agent ? '<div class="rs-ag">'+escapeHtml(it.agent)+'</div>' : '';
@@ -882,7 +882,7 @@
       if(fleetStatus.done.length > MAX_DONE) fleetStatus.done.length = MAX_DONE;
       ingestLivePhrase(liveTalkPhrases, text);
       ingestLivePhrase(liveStorePhrases, text);
-      if(agentName) ingestLivePhrase(liveReplyPhrases, String(agentName) + " · готово");
+      if(agentName) ingestLivePhrase(liveReplyPhrases, String(agentName) + " · done");
       if(typeof pushEvent === "function" && text){
         const who = agentName ? ("<b>"+escapeHtml(String(agentName).split(" · ")[0])+"</b> · ") : "";
         pushEvent("✓ " + who + escapeHtml(text), {kind:"log"});
@@ -936,7 +936,7 @@
       "Bunker": ["резерв положен", "пауза зафиксирована"],
       "Refinery": ["энергия восстановлена", "канал подпитан"]
     };
-    const KIND_RU = { minerals: "минералы", vespene: "веспен", tech: "tech" };
+    const KIND_EN = { minerals: "minerals", vespene: "vespene", tech: "tech" };
     function outcomePhrase(bname, kind){
       const pool = OUTCOME_BY_BUILDING[bname] || ["пакет сдан", "задача закрыта"];
       let phrase = pool[Math.floor(Math.random()*pool.length)];
@@ -949,7 +949,7 @@
       const sc = (agent && agent.name) ? agent.name : "агент";
       const role = (agent && agent.role) ? agent.role : "";
       const who = role ? (sc + " (" + role + ")") : sc;
-      const what = KIND_RU[kind] || "пакет";
+      const what = KIND_EN[kind] || "packet";
       const amt = (amount|0) > 0 ? ("+" + (amount|0) + " ") : "";
       const outcome = outcomePhrase(bname, kind);
       return who + " · " + amt + what + " → " + bname + " · " + outcome;
@@ -1277,7 +1277,7 @@
             const pool = state.agents.filter(a => a._mode !== "harvesting" && a._mode !== "walking");
             const a = (pool.length ? pool : state.agents)[(Math.random()* (pool.length || state.agents.length))|0];
             if(a){
-              const ctx = a.task || a.lastResult || "канал флота";
+              const ctx = a.task || a.lastResult || "fleet channel";
               const line = await pickMatLocalAsync(a, "talk", _lastMatScatter, ctx);
               if(line){
                 _lastMatScatter = line;
@@ -1330,7 +1330,7 @@
       if(/план|plan|следующ/.test(lower)) return "План принят";
       if(/ошиб|fail|упал|пиздец|накрыл/.test(lower)) return "Отказ. Доклад.";
       if(/скан|развед|osint|ищу/.test(lower)) return "Разведка идёт";
-      if(/синх|sync|флот/.test(lower)) return "Синхрон флота";
+      if(/синх|sync|флот/.test(lower)) return "Fleet sync";
       if(/деплой|выклад|релиз/.test(lower)) return "Выкладка";
       if(/тест|smoke|провер/.test(lower)) return "Проверка контура";
       // укоротить до 2–5 слов
@@ -1610,7 +1610,7 @@
     const resVespeneEl = document.getElementById("resVespene");
     const resTechEl = document.getElementById("resTech");
     const TASKS = {
-      warroom:"доклад на мостик · сводка флота",
+      warroom:"bridge report · fleet summary",
       kitchen:"пауза в кантине · восстановление",
       "desk-a":"вызов tool · исполнение поручения",
       "desk-b":"пишет в канал · исходящее сообщение",
@@ -1620,23 +1620,23 @@
       studio:"обновил архив · фиксация знаний"
     };
     const STATUS_LABEL = {
-      idle: "ожидает",
-      working: "в работе",
-      thinking: "думает",
+      idle: "idle",
+      working: "working",
+      thinking: "thinking",
       walking: "в пути",
-      talking: "на связи",
+      talking: "online",
       storing: "складывает",
-      harvesting: "добыча"
+      harvesting: "harvest"
     };
     const ROLE_BUSY = {
-      "WEB Server": ["держит командную витрину флота", "отдаёт статику observatory", "проверяет публичный контур"],
+      "WEB Server": ["holds the fleet command display", "serves observatory static files", "checks the public edge"],
       "web 2": ["сканирует web-контур", "смотрит зеркало сервисов", "сверяет DNS/TLS"],
       "Admin2": ["скрытый audit по системам", "правит доступы", "проверяет конфиги"],
-      "admin": ["раздаёт приказы флоту", "утверждает приоритет", "смотрит общий статус"],
+      "admin": ["issues orders to the fleet", "approves priority", "watches overall status"],
       "Chief of Staff": ["собирает утренний дайджест", "сверяет календарь", "готовит брифинг"],
       "Andrey": ["задаёт приоритеты командира", "смотрит сводку", "ждёт доклад"],
       "ЦИК · пруфы взлома": ["собирает пруфы", "верифицирует артефакты", "пакует evidence"],
-      "Разведчик": ["OSINT по открытым источникам", "снимок X/новостей", "карточка цели"],
+      "Scout": ["OSINT по открытым источникам", "снимок X/новостей", "карточка цели"],
       "NLMK · сводка": ["сводка NLMK", "сжатие фактов", "пакет для штаба"],
       "NLMK · саммари": ["саммари ветки NLMK", "выжимка для мостика", "обновление brief"],
       "NLMK · открытый OSINT": ["OSINT по NLMK", "сбор открытых следов", "карточка находки"],
@@ -1844,9 +1844,9 @@
       return '<span class="gain">+'+amt+' '+labels[kind]+'</span> · '+bname;
     }
     function updateMuteUI(){
-      muteBtn.textContent = muted ? "🔇 Без звука" : "🔊 Звук вкл";
+      muteBtn.textContent = muted ? "🔇 Muted" : "🔊 Sound on";
       muteBtn.classList.toggle("on", !muted);
-      muteBtn.title = muted ? "Включить фон и речь агентов (нужен клик)" : "Выключить весь звук";
+      muteBtn.title = muted ? "Enable ambient and agent speech (click required)" : "Mute all sound";
     }
     function ensureAudio(){
       if(!audioCtx){
@@ -2504,7 +2504,7 @@
         syncAmbientDuck();
         setTimeout(()=>{ if(!muted) syncAmbientDuck(); }, 120);
         try {
-          speak("Канал открыт. Флот на связи.", "terran", {
+          speak("Channel open. Fleet online.", "terran", {
             immediate: true,
             gender: "male"
           });
@@ -2586,7 +2586,7 @@
     function renderFlow(){ flowBox.innerHTML = FLOW.map((n,i)=>`<span class="node ${i===activeFlow?"on":""}">${n}</span>`+(i<FLOW.length-1?'<span class="arrow">→</span>':'')).join(""); }
     function pushEvent(text, opts){
       opts = opts || {};
-      const t = new Date().toLocaleTimeString("ru-RU",{hour12:false});
+      const t = new Date().toLocaleTimeString("en-GB",{hour12:false});
       if(feed){
         const el = document.createElement("div");
         el.className = "evt";
@@ -2608,13 +2608,13 @@
         line.innerHTML = `<time>${t}</time>${text}`;
         // убрать плейсхолдер
         const ph = list.querySelector(".phrase-line.log");
-        if(ph && list.children.length === 1 && /ждём фразы/.test(ph.textContent || "")) ph.remove();
+        if(ph && list.children.length === 1 && /waiting for phrases/.test(ph.textContent || "")) ph.remove();
         list.prepend(line);
         while(list.children.length > 16) list.lastChild.remove();
         list.scrollTop = 0;
       }
     }
-    function renderMetrics(ok){ const cpu=18+Math.round(Math.random()*22), ram=41+Math.round(Math.random()*17), sess=3+Math.round(Math.random()*4), tok=12+Math.round(Math.random()*9); metrics.innerHTML=`<div class="metric"><span>Gateway</span><strong>${ok?"LIVE":"DEMO"}</strong><div class="bar"><i style="width:${ok?88:36}%"></i></div></div><div class="metric"><span>CPU</span><strong>${cpu}%</strong><div class="bar"><i style="width:${cpu}%"></i></div></div><div class="metric"><span>RAM</span><strong>${ram}%</strong><div class="bar"><i style="width:${ram}%"></i></div></div><div class="metric"><span>Сессии / токены</span><strong>${sess} · ${tok}k</strong><div class="bar"><i style="width:${30+sess*8}%"></i></div></div>`; }
+    function renderMetrics(ok){ const cpu=18+Math.round(Math.random()*22), ram=41+Math.round(Math.random()*17), sess=3+Math.round(Math.random()*4), tok=12+Math.round(Math.random()*9); metrics.innerHTML=`<div class="metric"><span>Gateway</span><strong>${ok?"LIVE":"DEMO"}</strong><div class="bar"><i style="width:${ok?88:36}%"></i></div></div><div class="metric"><span>CPU</span><strong>${cpu}%</strong><div class="bar"><i style="width:${cpu}%"></i></div></div><div class="metric"><span>RAM</span><strong>${ram}%</strong><div class="bar"><i style="width:${ram}%"></i></div></div><div class="metric"><span>Sessions / tokens</span><strong>${sess} · ${tok}k</strong><div class="bar"><i style="width:${30+sess*8}%"></i></div></div>`; }
 
     function agentElById(id){
       return floor.querySelector('.agent[data-id="'+CSS.escape(id)+'"]');
@@ -2805,7 +2805,7 @@
         renderRoster();
         const elDone = agentElById(agent.id);
         if(elDone) elDone.classList.remove("talk");
-        holdBubbleResult(agent, (amount|0) + " " + (KIND_RU[kind]||kind) + " ✓", 3200);
+        holdBubbleResult(agent, (amount|0) + " " + (KIND_EN[kind]||kind) + " ✓", 3200);
         setTimeout(()=> pkt.remove(), 400);
       }, 1450);
     }
@@ -2860,37 +2860,36 @@
     // Per-icon upright correction (degrees). Prefer 0 — keep portraits upright.
     // Facing uses view swap (front/side/back), not atan2 rotate on bitmaps.
     const ICON_BASE_DEG = {
-      "icons/adjutant.png": 0,
-      "icons/artanis.png": 0,
-      "icons/dark-templar.png": 0,
-      "icons/dropship.png": 0,
-      "icons/ghost.png": 0,
-      "icons/high-templar.png": 0,
-      "icons/horner.png": 0,
-      "icons/hydralisk.png": 0,
-      "icons/infestor.png": 0,
-      "icons/karax.png": 0,
-      "icons/lockwell.png": 0,
-      "icons/medivac.png": 0,
-      "icons/mengsk.png": 0,
-      "icons/nova.png": 0,
-      "icons/overlord.png": 0,
-      "icons/queen.png": 0,
-      "icons/raven.png": 0,
-      "icons/raynor.png": 0,
-      "icons/science-vessel.png": 0,
-      "icons/selendis.png": 0,
-      "icons/swann.png": 0,
-      "icons/siege-tank.png": 0,
-      "icons/tychus.png": 0,
-      "icons/valerian.png": 0,
-      "icons/zeratul.png": 0,
+      "icons/adjutant.svg": 0,
+      "icons/artanis.svg": 0,
+      "icons/dark-templar.svg": 0,
+      "icons/dropship.svg": 0,
+      "icons/ghost.svg": 0,
+      "icons/high-templar.svg": 0,
+      "icons/horner.svg": 0,
+      "icons/hydralisk.svg": 0,
+      "icons/infestor.svg": 0,
+      "icons/karax.svg": 0,
+      "icons/lockwell.svg": 0,
+      "icons/medivac.svg": 0,
+      "icons/mengsk.svg": 0,
+      "icons/nova.svg": 0,
+      "icons/overlord.svg": 0,
+      "icons/queen.svg": 0,
+      "icons/raven.svg": 0,
+      "icons/raynor.svg": 0,
+      "icons/science-vessel.svg": 0,
+      "icons/selendis.svg": 0,
+      "icons/swann.svg": 0,
+      "icons/siege-tank.svg": 0,
+      "icons/tychus.svg": 0,
+      "icons/valerian.svg": 0,
+      "icons/zeratul.svg": 0,
     };
     // Mechanical / flyer icons — idle L/R flip stays stable (no random glance).
     const VEHICLE_ICONS = new Set(["dropship","medivac","raven","science-vessel","overlord","siege-tank"]);
-    // All agents use multi-view PNG (front / side / back) — never crude SVG views.
+    // Multi-view original SVG (front / side / back). CSS race sprites used if icon missing.
     // Convention: front = nose/face down (south), side = facing right (+ --face-x scaleX for left), back = facing away (north).
-    // Keep upright: no rotate-by-atan2 yaw; side left uses CSS --face-x flip only.
     const DIRECTIONAL_ICONS = new Set(["adjutant","artanis","dark-templar","dropship","ghost","high-templar","horner","hydralisk","infestor","karax","lockwell","medivac","mengsk","nova","overlord","queen","raven","raynor","science-vessel","selendis","siege-tank","swann","tychus","valerian","zeratul"]);
     // Movement: turn (~TURN_MS or DIRECTIONAL_TURN_MS), then walk. Collision: AGENT_RADIUS.
     const AGENT_RADIUS = 3.6; // map-% separation radius (~28 agents without stacking)
@@ -2917,23 +2916,21 @@
       return !!(b && DIRECTIONAL_ICONS.has(b));
     }
     function directionalSrc(base, view, faceX){
-      // front / side / back PNGs only — never SVG side/back.
-      let file = "icons/" + base + ".png";
-      if(view === "side") file = "icons/" + base + "-side.png";
-      else if(view === "back") file = "icons/" + base + "-back.png";
-      return file + "?v=dir1";
+      // Original SVG views only (no Blizzard PNG portraits).
+      let file = "icons/" + base + ".svg";
+      if(view === "side") file = "icons/" + base + "-side.svg";
+      else if(view === "back") file = "icons/" + base + "-back.svg";
+      return file + "?v=svg1";
     }
     function mapIconSrc(agent){
       if(!agent || !agent.icon) return null;
-      const basePath = agent.icon.split("?")[0];
+      const basePath = agent.icon.split("?")[0].replace(/\.png$/i, ".svg");
       const base = iconBaseName(basePath);
-      // All icon bases are multi-view PNG; never fall back to SVG side/back.
       if(base && DIRECTIONAL_ICONS.has(base)){
         const view = agent._view || "front";
         return directionalSrc(base, view, agent._faceX || 1);
       }
-      // Unknown icon path: keep original PNG path only (no SVG views).
-      return basePath.replace(/\.svg$/i, ".png") + "?v=scpng3";
+      return basePath + "?v=svg1";
     }
     function hashFaceX(id){
       const s = String(id || "");
@@ -3066,19 +3063,19 @@
       if(agent._speechLine) return agent._speechLine;
       const sk = statusKey(agent);
       const label = statusLabel(agent);
-      if(sk === "talking") return agent.task || ("на связи" + (agent._peer ? " · " + agent._peer : ""));
+      if(sk === "talking") return agent.task || ("online" + (agent._peer ? " · " + agent._peer : ""));
       if(sk === "harvesting"){
         const h = agent._harvest || {};
-        const kind = KIND_RU[h.kind] || h.kind || "ресурс";
+        const kind = KIND_EN[h.kind] || h.kind || "resource";
         if(h.phase === "mining") return label + " · " + kind;
-        if(h.phase === "to_drop") return label + " · несёт " + kind;
+        if(h.phase === "to_drop") return label + " · carrying " + kind;
         return label + " · " + shortBubbleTask(agent.task || ("к «" + (h.nodeKey||"источнику") + "»"));
       }
       if(sk === "walking"){
         const b = (typeof buildingName === "function") ? buildingName(agent.room) : (agent.room || "");
-        return label + " · " + (b || shortBubbleTask(agent.task) || "маршрут");
+        return label + " · " + (b || shortBubbleTask(agent.task) || "route");
       }
-      if(sk === "storing") return label + " · " + (agent._storeDest || shortBubbleTask(agent.task) || "архив");
+      if(sk === "storing") return label + " · " + (agent._storeDest || shortBubbleTask(agent.task) || "archive");
       if(sk === "idle") return shortBubbleTask(agent.task) || label;
       return label + (agent.task ? " · " + shortBubbleTask(agent.task) : "");
     }
@@ -3294,8 +3291,8 @@
     }
     function harvestDoneLine(agent, kind, amount, bname){
       const who = agent.name || "агент";
-      const what = KIND_RU[kind] || kind;
-      return who + " добыл " + (amount|0) + " " + what + " → " + bname;
+      const what = KIND_EN[kind] || kind;
+      return who + " mined " + (amount|0) + " " + what + " → " + bname;
     }
     function startHarvest(agent){
       if(!agent) return false;
@@ -3316,7 +3313,7 @@
       agent._mode = "harvesting";
       agent._harvest = { nodeKey, kind: node.kind, drop: node.drop, phase: "to_source" };
       agent.task = "идёт к «" + node.label + "»";
-      upsertPlan((agent.name||"агент") + " → добыча " + node.label, agent.name);
+      upsertPlan((agent.name||"агент") + " → harvest " + node.label, agent.name);
       pushEvent(`⛏ <b>${agent.name}</b> → ${node.label}`);
       moveAgentToPoint(agent, sx, sy, {
         task: agent.task,
@@ -3339,8 +3336,8 @@
             const dx = Math.max(3, Math.min(97, dropP.x + jitter()));
             const dy = Math.max(3, Math.min(97, dropP.y + jitter()));
             const bname = buildingName(node.drop);
-            agent.task = "несёт " + (KIND_RU[node.kind]||node.kind) + " → " + bname;
-            pushEvent(`📦 <b>${agent.name}</b> несёт ${KIND_RU[node.kind]||node.kind} → ${bname}`);
+            agent.task = "несёт " + (KIND_EN[node.kind]||node.kind) + " → " + bname;
+            pushEvent(`📦 <b>${agent.name}</b> несёт ${KIND_EN[node.kind]||node.kind} → ${bname}`);
             moveAgentToPoint(agent, dx, dy, {
               room: node.drop,
               task: agent.task,
@@ -3366,7 +3363,7 @@
                 agent.x = slot.x; agent.y = slot.y;
                 applyQuietPosition(agent);
                 separateAgents({ soft: true });
-                holdBubbleResult(agent, (amt|0) + " " + (KIND_RU[node.kind]||node.kind) + " ✓", 2800);
+                holdBubbleResult(agent, (amt|0) + " " + (KIND_EN[node.kind]||node.kind) + " ✓", 2800);
                 renderRoster();
               }
             });
@@ -3405,20 +3402,20 @@
     }
     function activityText(agent){
       if(agent._mode === "talking" && agent._peer){
-        return "на связи с " + agent._peer + " · «" + (agent.task || "обмен") + "»";
+        return "на связи с " + agent._peer + " · «" + (agent.task || "exchange") + "»";
       }
       if(agent._mode === "storing"){
-        return "складывает данные → " + (agent._storeDest || "archive") + " · " + (agent.task || "пакет");
+        return "складывает данные → " + (agent._storeDest || "archive") + " · " + (agent.task || "packet");
       }
       if(agent._mode === "harvesting"){
         return agent.task || "добыча ресурсов";
       }
       if(agent._mode === "walking"){
-        return "перемещается к " + (typeof buildingName === "function" ? buildingName(agent.room) : (agent.room||"")) + " · " + (agent.task || "маршрут");
+        return "перемещается к " + (typeof buildingName === "function" ? buildingName(agent.room) : (agent.room||"")) + " · " + (agent.task || "route");
       }
       if(LIVE_ACTIVITY && (agent.lastActivity || agent.lastResult) && (agent.status === "idle" || !agent._mode)){
         if(agent.status === "working" || agent.status === "thinking"){
-          return agent.currentTask || agent.task || agent.lastActivity || "в работе";
+          return agent.currentTask || agent.task || agent.lastActivity || "working";
         }
         const duty = agent.task || "на позиции";
         return duty + " · last: " + (agent.lastActivity || agent.lastResult);
@@ -3431,14 +3428,14 @@
         return agent.task;
       }
       if(LIVE_ACTIVITY && (agent.status === "working" || agent.status === "thinking")){
-        return agent.currentTask || agent.task || agent.lastActivity || "в работе";
+        return agent.currentTask || agent.task || agent.lastActivity || "working";
       }
       const pool = ROLE_BUSY[agent.role];
       if(pool && pool.length){
         if(agent._busyIdx == null) agent._busyIdx = Math.floor(Math.random()*pool.length);
         return pool[agent._busyIdx % pool.length] + (agent.task ? " · " + agent.task : "");
       }
-      return agent.task || "выполняет задачу флота";
+      return agent.task || "runs a fleet task";
     }
     function whereText(agent){
       const b = (typeof buildingName === "function") ? buildingName(agent.room) : (agent.room || "");
@@ -3500,7 +3497,7 @@
       // LIVE: ambiance walk only — do not invent plan lines (real plans come from activity bridge)
       if(LIVE_ACTIVITY) return;
       if(Math.random() < 0.55){
-        const planText = (agent.name || "агент") + " → " + buildingName(next) + " · " + (agent.task || "маршрут");
+        const planText = (agent.name || "агент") + " → " + buildingName(next) + " · " + (agent.task || "route");
         upsertPlan(planText, agent.name);
       }
     }
@@ -3512,7 +3509,7 @@
       }
       await loadResources();
       await loadStatus();
-      assignSpreadPositions(); renderBuildings(); renderResourceNodes(); updateResourceUI(); renderAgents(); renderFlow(); renderMetrics(hostOk); renderStatusUI(); pushEvent("флот на связи · Korhal Command · карта Korhal · источники ресурсов на карте"); setInterval(wander,4200); setInterval(()=>separateAgents({soft:true}), 2200); setInterval(()=>{ state.agents.forEach(a=>syncAgentBubble(a)); }, 4000); setInterval(()=>renderMetrics(hostOk),5000); setInterval(renderStatusUI, 30000);
+      assignSpreadPositions(); renderBuildings(); renderResourceNodes(); updateResourceUI(); renderAgents(); renderFlow(); renderMetrics(hostOk); renderStatusUI(); pushEvent("fleet online · Korhal Command · Korhal grid · resource nodes on map"); setInterval(wander,4200); setInterval(()=>separateAgents({soft:true}), 2200); setInterval(()=>{ state.agents.forEach(a=>syncAgentBubble(a)); }, 4000); setInterval(()=>renderMetrics(hostOk),5000); setInterval(renderStatusUI, 30000);
       setTimeout(scheduleTalk, 2800);
       setTimeout(scheduleMatScatter, 5500);
       setTimeout(scheduleHarvest, 3800);
@@ -3534,7 +3531,7 @@
       (state.agents||[]).forEach(a=>{ if(a.activityEventId) _seenLiveEvents.add(a.activityEventId); });
       _liveActivityBooted = true;
       if(LIVE_ACTIVITY){
-        pushEvent("LIVE · реальные действия агентов · демо-добыча выключена");
+        pushEvent("LIVE · реальные действия agents · демо-добыча выключена");
       }
       ingestStatusPhrases();
       setInterval(loadStatus, 28000);
@@ -3553,12 +3550,12 @@
         const busyBits = [];
         if(w) busyBits.push(w + " working");
         if(t) busyBits.push(t + " thinking");
-        const busyTxt = busyBits.length ? busyBits.join(" · ") : "все idle";
-        el.textContent = (LIVE_ACTIVITY ? "LIVE activity · " : "live · ") + "gateway /health · " + busyTxt + " · " + n + " агентов";
+        const busyTxt = busyBits.length ? busyBits.join(" · ") : "all idle";
+        el.textContent = (LIVE_ACTIVITY ? "LIVE activity · " : "live · ") + "gateway /health · " + busyTxt + " · " + n + " agents";
       } else if(live && live.source === "unavailable"){
-        el.textContent = "live offline · " + hostName + " · " + n + " агентов";
+        el.textContent = "live offline · " + hostName + " · " + n + " agents";
       } else {
-        el.textContent = "agents.json · " + hostName + " · " + n + " агентов";
+        el.textContent = "agents.json · " + hostName + " · " + n + " agents";
       }
     }
     function updateModeLabelCount(){
@@ -3694,12 +3691,12 @@
       const dateEl = document.getElementById("clockDate");
       const timeEl = document.getElementById("clock");
       if(dateEl){
-        dateEl.textContent = now.toLocaleDateString("ru-RU", {
+        dateEl.textContent = now.toLocaleDateString("en-GB", {
           weekday: "short", day: "2-digit", month: "long", year: "numeric", timeZone: tz
         });
       }
       if(timeEl){
-        timeEl.textContent = now.toLocaleTimeString("ru-RU", {
+        timeEl.textContent = now.toLocaleTimeString("en-GB", {
           hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false, timeZone: tz
         });
       }

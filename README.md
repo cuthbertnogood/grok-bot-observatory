@@ -50,7 +50,7 @@ Sprites: CC0 / original, see `icons/LICENSE.txt`. No Blizzard assets. Audio: see
 
 ### Repository history (third-party assets)
 
-Commits before `5f9c85b` (Dec 2026) included third-party game portrait PNGs under `icons/` and map backgrounds under `backgrounds/`. Those files were **removed** in `5f9c85b`; the live GitHub Pages site no longer serves them. Cloning an old revision can still expose removed binaries in git history — use current `main` for demos and links.
+Earlier revisions briefly included third-party game portrait PNGs under `icons/` and map backgrounds under `backgrounds/`. They were removed in `78c33c4`, then **purged from git history** (Dec 2026, `git filter-repo`). Only CC0 SVG sprites remain under `icons/`. Pre-rewrite commit SHAs (for example `5f9c85b`) are obsolete.
 
 ---
 

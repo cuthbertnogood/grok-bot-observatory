@@ -48,6 +48,10 @@ MIT.
 
 Sprites: CC0 / original, see `icons/LICENSE.txt`. No Blizzard assets. Audio: see `audio/LICENSE.txt`.
 
+### Repository history (third-party assets)
+
+Commits before `5f9c85b` (Dec 2026) included third-party game portrait PNGs under `icons/` and map backgrounds under `backgrounds/`. Those files were **removed** in `5f9c85b`; the live GitHub Pages site no longer serves them. Cloning an old revision can still expose removed binaries in git history — use current `main` for demos and links.
+
 ---
 
 ## На русском
